@@ -42,3 +42,6 @@ go.work.sum
 * [0-9]*
 
 /dist/
+
+# FrontierHarness Eval checkout and job results (bench/frontierharness/run.sh)
+/.bench/

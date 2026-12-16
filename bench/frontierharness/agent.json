@@ -1,0 +1,21 @@
+{
+  "import_path": "adapters.command_agent:CommandAgent",
+  "kwargs": {
+    "harness": "yolocoder",
+    "version": "@VERSION@",
+    "uploads": {
+      "jobs/yolocoder-linux-amd64": "/tmp/yolocoder"
+    },
+    "install": [
+      "echo \"@SHA256@  /tmp/yolocoder\" | sha256sum -c -",
+      "install -m 755 /tmp/yolocoder /usr/local/bin/yolocoder",
+      "yolocoder --version"
+    ],
+    "run": [
+      "# The build under test is the one uploaded: never let it replace itself.",
+      "# The proxy turns every request into Chat Completions anyway, so speak that.",
+      "export YOLOCODER_NO_AUTOUPDATE=1 OPENAI_MODEL={alias} OPENAI_API_DIALECT=chat",
+      "yolocoder --llm-from-env-vars \"$(cat \"$INSTRUCTION_FILE\")\""
+    ]
+  }
+}
